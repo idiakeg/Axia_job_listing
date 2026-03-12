@@ -1,0 +1,44 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=League+Spartan:wght@100..900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.featured_border {
+    border-top: 2px solid;
+
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+
+    border-image-source: linear-gradient(
+        to right,
+        transparent 0%,
+        #d4922a 25%,
+        #c4622d 50%,
+        transparent 100%
+    );
+
+    border-image-slice: 1;
+}
+
+@media screen and (min-width: 768px) {
+    .featured_border {
+        border: 1px solid rgba(60, 35, 20, 0.08);
+
+        border-image-source: none;
+
+        border-image-slice: 1;
+    }
+
+    .featured_border::before {
+        content: "";
+        width: 3px;
+        position: absolute;
+        height: 80%;
+        background: linear-gradient(to bottom, #d4922a, #c4622d);
+        top: 50%;
+        left: 0;
+        transform: translateY(-50%);
+    }
+}
