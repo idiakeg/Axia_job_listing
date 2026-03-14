@@ -4,22 +4,21 @@
 @tailwind components;
 @tailwind utilities;
 
-.featured_border {
-    border-top: 2px solid;
+.featured_border::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 80%;
+    height: 2px;
+    transform: translateX(-50%);
 
-    border-right: 0;
-    border-bottom: 0;
-    border-left: 0;
-
-    border-image-source: linear-gradient(
+    background: linear-gradient(
         to right,
-        transparent 0%,
-        #d4922a 25%,
-        #c4622d 50%,
-        transparent 100%
+        rgba(196, 98, 45, 0.15),
+        rgba(196, 98, 45, 0.9),
+        rgba(196, 98, 45, 0.15)
     );
-
-    border-image-slice: 1;
 }
 
 @media screen and (min-width: 768px) {
