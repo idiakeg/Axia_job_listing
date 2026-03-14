@@ -1,6 +1,7 @@
 import React from "react";
 
-const JobCard = ({ job }) => {
+const JobCard = ({ job, handleTagClick }) => {
+    // const language_and_tools = [...job.language, ...job.tools];
     return (
         <div
             className={`job_card rounded-card px-[18px] hover:cursor-pointer pt-[24px] pb-[16px] border border-[rgba(60, 35, 20, 0.08)] lg:flex lg:gap-6 lg:py-[24px] pr-[28px] pl-[32px] hover:shadow-card transition duration-200 relative ${
@@ -40,18 +41,31 @@ const JobCard = ({ job }) => {
                         <span className="rounded-[5px] py-[3px] px-[8px] bg-parchment border border-[#d7bd8f]">
                             {job.location || "USA Only"}
                         </span>{" "}
-                        <span className="rounded-[5px] py-[3px] px-[8px] bg-parchment border border-[#d7bd8f]">
+                        <span
+                            onClick={() => handleTagClick(job.level)}
+                            className="rounded-[5px] py-[3px] px-[8px] bg-parchment border border-[#d7bd8f]"
+                        >
                             {job.level || "Senior"}
                         </span>
                     </div>
                 </div>
-                <div className="flex gap-3 text-[11px] lg:text-[12px] font-[700] text-terra items-center mb-[14px] lg:mb-0 lg:pr-[24px] lg:border-r border-[#F1EFEE]">
+                <div className="flex gap-3 text-[11px] lg:text-[12px] font-[700] items-center mb-[14px] lg:mb-0 lg:pr-[24px] lg:border-r border-[#F1EFEE] flex-wrap content-center">
                     {job.languages.map((language, index) => (
                         <span
+                            onClick={() => handleTagClick(language)}
                             key={index}
-                            className="py-[4px] px-[10px] bg-terra-pale border border-[#d7bd8f] rounded-[4px] lg:hover:text-cream lg:hover:bg-terra lg:hover:shadow-[0_4px_12px_rgba(196,98,45,0.3)] lg:cursor-pointer lg:hover:scale-[1.06] lg:hover:border-terra transition duration-200"
+                            className="text-terra py-[4px] px-[10px] bg-terra-pale border border-[#d7bd8f] rounded-[4px] lg:hover:text-cream lg:hover:bg-terra lg:hover:shadow-[0_4px_12px_rgba(196,98,45,0.3)] lg:cursor-pointer lg:hover:scale-[1.06] lg:hover:border-terra transition duration-200"
                         >
                             {language}
+                        </span>
+                    ))}
+                    {job.tools.map((tool, index) => (
+                        <span
+                            onClick={() => handleTagClick(tool)}
+                            key={index}
+                            className="text-[#9A6B18] py-[4px] px-[10px] bg-amber-pale border border-[#F5E0BE] rounded-[4px] hover:text-cream hover:bg-[#9A6B18] lg:hover:shadow-[0_4px_12px_rgba(196,98,45,0.3)] lg:cursor-pointer hover:scale-[1.06] hover:border-[#9A6B18] transition duration-200"
+                        >
+                            {tool}
                         </span>
                     ))}
                 </div>

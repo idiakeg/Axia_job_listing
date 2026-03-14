@@ -1,7 +1,7 @@
 import React from "react";
 import JobCard from "./JobCard";
 
-const OpenRoles = ({ jobs }) => {
+const OpenRoles = ({ jobs, handleTagClick }) => {
     return (
         <div className="mt-6 mb-6">
             <div className="open_roles mx-auto w-[95%] max-w-[1200px]">
@@ -20,7 +20,11 @@ const OpenRoles = ({ jobs }) => {
                 {/* =========== Job container ========= */}
                 <div className="job_container grid gap-5">
                     {jobs.map((job, index) => (
-                        <JobCard key={index} job={job} />
+                        <JobCard
+                            key={index}
+                            job={job}
+                            handleTagClick={handleTagClick}
+                        />
                     ))}
                 </div>
             </div>
