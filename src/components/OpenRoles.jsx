@@ -4,7 +4,7 @@ import JobCard from "./JobCard";
 const OpenRoles = ({ jobs, handleTagClick }) => {
     return (
         <div className="mt-6 mb-6">
-            <div className="open_roles mx-auto w-[95%] max-w-[1200px]">
+            <div className="open_roles mx-auto w-[95%] max-w-[1200px] px-2">
                 <div className="job_heading flex justify-between items-center mb-[18px] lg:gap-3">
                     <h3 className="text-[18px] font-display">
                         Open <span className="lg:hidden">roles</span>
