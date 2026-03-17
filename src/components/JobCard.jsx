@@ -1,11 +1,18 @@
 import React from "react";
+import { useInView } from "../hooks/useInView";
 
 const JobCard = ({ job, handleTagClick }) => {
     // const language_and_tools = [...job.language, ...job.tools];
+    const [ref, isInView] = useInView({ threshold: 0.2 });
     return (
         <div
+            ref={ref}
             className={`job_card rounded-card px-[18px] hover:cursor-pointer pt-[24px] pb-[16px] border border-[rgba(60, 35, 20, 0.08)] lg:flex lg:gap-6 lg:py-[24px] pr-[28px] pl-[32px] hover:shadow-card transition duration-200 relative ${
                 job.featured ? "featured_border" : ""
+            }  ${
+                isInView
+                    ? "opacity-100 translate-y-0"
+                    : "opacity-0 translate-y-10"
             }`}
         >
             <div
