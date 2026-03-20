@@ -5,7 +5,7 @@ import OpenRoles from "./components/OpenRoles";
 import Loading from "./components/Loading";
 import ErrorComponent from "./components/ErrorComponent";
 
-const API_URL = "https://jobs-api-l3e2.onrender.com/api/jobs";
+const API_URL = "https://jobs-api-bgrn.onrender.com/api/jobs";
 
 function App() {
     const [jobs, setJobs] = useState([]);
